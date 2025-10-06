@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "WMS Data Logger",
+  "version": "1.0",
+  "description": "Scans WMS for unscanned items and logs them.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*",
+    "file://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["style.css"]
+    }
+  ],
+  "action": {
+    "default_title": "WMS Data Logger"
+  }
+}
